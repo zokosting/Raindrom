@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <title>Opcions de Raindrom</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      padding: 16px 4px;
+      margin: 0;
+      max-width: 480px;
+    }
+    label {
+      display: block;
+      margin-top: 1em;
+    }
+    input {
+      width: 100%;
+      padding: 0.5em;
+      margin-top: 0.3em;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 1.2em;
+      padding: 0.6em 1.2em;
+      cursor: pointer;
+    }
+    #status {
+      margin-top: 1em;
+      color: #15803d;
+      font-size: 0.95em;
+    }
+    .hint {
+      font-size: 0.85em;
+      color: #555;
+      margin-top: 0.25em;
+    }
+  </style>
+</head>
+<body>
+  <form id="options-form">
+    <label for="token">Token d'accés:</label>
+    <input type="password" id="token" name="token" required autocomplete="off">
+    <div class="hint">Test token.</div>
+    <label for="collectionId">ID de la col·lecció:</label>
+    <input type="text" id="collectionId" name="collectionId" value="0" required>
+    <div class="hint">Fes servir <code>0</code> per a tots els Raindrops, <code>-1</code> per a Sense clasificar o l'ID numèric d'una col·lecció.</div>
+
+    <label for="cacheMinutes">Durada de la memòria cau:</label>
+    <input type="number" id="cacheMinutes" name="cacheMinutes" min="1" max="1440" value="30" required>
+    <div class="hint">En minuts.</div>
+    <button type="submit">Desa</button>
+  </form>
+  <div id="status"></div>
+  <script src="options.js"></script>
+</body>
+</html>
